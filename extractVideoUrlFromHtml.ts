@@ -1,11 +1,15 @@
 import * as cheerio from "cheerio";
+import type { VideoManifest } from "./types";
 
 type Args = {
   html: string;
   videoId: string;
 };
 
-export const extractVideoUrlFromHtml = ({ html, videoId }: Args) => {
+export const extractVideoManifestUrlFromHtml = ({
+  html,
+  videoId,
+}: Args): VideoManifest => {
   const $ = cheerio.load(html);
 
   const selector = `#mediaplayer${videoId}`;
@@ -16,5 +20,12 @@ export const extractVideoUrlFromHtml = ({ html, videoId }: Args) => {
     throw new Error(`Couldn't find player_data for ${videoId}`);
   }
 
-  return JSON.parse(playerData).video.manifest_apple;
+  const manifestUrl = JSON.parse(playerData).video.manifest;
+
+  const title = $("h1").text();
+
+  return {
+    title,
+    manifestUrl,
+  };
 };

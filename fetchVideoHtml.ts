@@ -28,6 +28,7 @@ const makeHeaders = (videoId: string) => ({
 });
 
 export const fetchPageHtml = async (videoId: string): Promise<string> => {
+  console.info(`Fetching ${videoId}...`);
   const response = await axios.post<string, AxiosResponse<string>>(
     `https://www.cda.pl/video/${videoId}`,
     payload,
@@ -35,5 +36,6 @@ export const fetchPageHtml = async (videoId: string): Promise<string> => {
       headers: makeHeaders(videoId),
     },
   );
+  console.info(`Finished fetching ${videoId}`);
   return response.data;
 };
