@@ -27,9 +27,13 @@ const makeHeaders = (videoId: string) => ({
   Referer: `https://www.cda.pl/video/${videoId}`,
 });
 
-export const fetchPageHtml = async (
-  videoId: string,
-): Promise<AxiosResponse<string>> =>
-  axios.post(`https://www.cda.pl/video/${videoId}`, payload, {
-    headers: makeHeaders(videoId),
-  });
+export const fetchPageHtml = async (videoId: string): Promise<string> => {
+  const response = await axios.post<string, AxiosResponse<string>>(
+    `https://www.cda.pl/video/${videoId}`,
+    payload,
+    {
+      headers: makeHeaders(videoId),
+    },
+  );
+  return response.data;
+};

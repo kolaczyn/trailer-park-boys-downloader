@@ -1,9 +1,14 @@
+import { extractVideoUrlFromHtml } from "./extractVideoUrlFromHtml";
 import { fetchPageHtml } from "./fetchVideoHtml";
 
+const videoId = "15184539c8";
+
 const main = async () => {
-  const html = await fetchPageHtml("15184539c8");
-  console.log(html.data);
-  console.log(typeof html.data);
+  const html = await fetchPageHtml(videoId);
+
+  const url = extractVideoUrlFromHtml({ html, videoId });
+
+  console.log(url);
 };
 
 await main();
